@@ -5,6 +5,12 @@ variable "cidr_block" {
 }
 
 variable "public_subnets" {
-description = "Map of AZ => CIDR for pubic subnets"
-type = map(string)
+  description = "Map of AZ => CIDR for pubic subnets"
+  type        = map(string)
 }
+
+variable "private_subnets" {
+  description = "Map of AZ => CIDR for private subnets"
+  type        = map(string)
+}
+
