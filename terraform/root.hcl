@@ -5,15 +5,16 @@ remote_state {
     if_exists = "overwrite_terragrunt"
   }
   config = {
-    bucket         = "fider-tf-state"
-    key            = "${path_relative_to_include()}/fider.tfstate"
-    region         = "us-east-1"
-    encrypt        = true
-    use_lockfile   = true
+    bucket       = "fider-tf-state"
+    key          = "${path_relative_to_include()}/fider.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 
 locals {
+
   project = "fider"
 }
 

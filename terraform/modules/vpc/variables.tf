@@ -1,3 +1,7 @@
+variable "name" {
+  description = "Name, used as a prefix for resource names"
+  type        = string
+}
 variable "cidr_block" {
   description = "IPv4 CIDR range for the VPC"
   type        = string
@@ -5,7 +9,7 @@ variable "cidr_block" {
 }
 
 variable "public_subnets" {
-  description = "Map of AZ => CIDR for pubic subnets"
+  description = "Map of AZ => CIDR for public subnets"
   type        = map(string)
 }
 

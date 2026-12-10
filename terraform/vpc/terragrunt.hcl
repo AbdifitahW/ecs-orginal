@@ -1,3 +1,6 @@
+terraform {
+  source = "../modules/vpc"
+}
 include "root" {
   path = find_in_parent_folders("root.hcl")
 }
@@ -13,4 +16,6 @@ inputs = {
     "us-east-1b" = "10.0.144.0/20"
     "us-east-1c" = "10.0.160.0/20"
   }
+
+  name = "fider"
 }
