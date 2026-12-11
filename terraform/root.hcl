@@ -14,7 +14,6 @@ remote_state {
 }
 
 locals {
-
   project = "fider"
 }
 
