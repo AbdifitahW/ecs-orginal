@@ -6,16 +6,21 @@ include "root" {
 }
 dependency "vpc" {
   config_path = "../vpc"
+  mock_outputs = {
+    private_subnet_ids = ["subnet-00000000", "subnet-11111111"]
+  }
+  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
 }
+
 dependency "sg" {
   config_path = "../sg"
   mock_outputs = {
-    private_subnet_ids = ["subnet-00000000", "subnet-11111111"]
+    rds_sg_id = "sg-000000"
   }
   mock_outputs_allowed_terraform_commands = ["validate", "plan"]
 }
 inputs = {
   name               = "fider"
   private_subnet_ids = dependency.vpc.outputs.private_subnet_ids
-  rds_sg_id          = dependency.vpc.outputs.rds_sg_id
+  rds_sg_id          = dependency.sg.outputs.rds_sg_id
 }
