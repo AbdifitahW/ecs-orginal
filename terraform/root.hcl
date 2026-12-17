@@ -1,3 +1,5 @@
+terraform_binary = "tofu"
+
 remote_state {
   backend = "s3"
   generate = {
@@ -26,7 +28,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      ManagedBy = "Terraform"
+      ManagedBy = "OpenTofu"
       Project = "${local.project}"
       Stack = "${path_relative_to_include()}"
     }

@@ -8,7 +8,7 @@
  - Security group
  - AWS App Runner
 
-2. Ideally I will actually be using this tool for feedback requests from youth programming. For now I will use the northernstack domain. 
+2. Ideally I will actually be using this tool for feedback requests from youth programming. For now I will use the weeserveyouth domain. 
 
 ## VPC
 
