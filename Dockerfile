@@ -63,7 +63,7 @@ COPY --from=ui-builder /ui/robots.txt /app
 COPY --from=ui-builder /ui/ssr.js /app
 
 EXPOSE 3000
-
+USER fider
 HEALTHCHECK --timeout=5s CMD ./fider ping
 
 CMD ./fider migrate && ./fider
