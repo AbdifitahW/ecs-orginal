@@ -12,3 +12,6 @@ crash.*.log
 # Secrets
 .env
 *.pem
+
+# Local
+db/
