@@ -47,7 +47,7 @@ FROM --platform=${TARGETPLATFORM:-linux/amd64} debian:bookworm-slim
 RUN apt-get update && apt-get install -y ca-certificates
 
 RUN groupadd --gid 10001 fider \ 
-    && useradd --gid fider --uid 10001 --no-create-home --shell /usr/bin/nologin fider
+    && useradd --gid fider --uid 10001 --no-create-home --shell /usr/sbin/nologin fider
 WORKDIR /app
 
 COPY --from=server-builder /server/migrations /app/migrations
