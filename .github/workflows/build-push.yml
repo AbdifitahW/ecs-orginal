@@ -30,9 +30,17 @@ jobs:
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Build and push to ECR
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.ecr.outputs.registry }}/fider:${{ github.sha }}
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
         env:
           IMAGE: ${{ steps.ecr.outputs.registry }}/fider:${{ github.sha }}
-        run: |
-          docker build -t "$IMAGE" .
-          docker push "$IMAGE"
