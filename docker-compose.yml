@@ -14,7 +14,7 @@ services:
       - "8025:8025"
   app:
     restart: always
-    image: fider:secure
+    image: fider:test
     ports:
       - "80:3000"
     env_file:
