@@ -1,0 +1,22 @@
+services:
+  db:
+    restart: always
+    image: postgres:17
+    volumes:
+      - ./db/pg_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: fider
+      POSTGRES_PASSWORD: s0m3g00dp4ssw0rd
+  mailhog:
+    image: mailhog/mailhog
+    restart: always
+    ports:
+      - "8025:8025"
+  app:
+    restart: always
+    image: fider:test
+    ports:
+      - "80:3000"
+    env_file:
+      - path: .env
+        required: true
