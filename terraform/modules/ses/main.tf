@@ -26,4 +26,8 @@ resource "aws_sesv2_configuration_set" "this" {
     sending_enabled = true
   }
 
+  delivery_options {
+    max_delivery_seconds = 50400
+    tls_policy           = "OPTIONAL"
+  }
 }
