@@ -1,8 +1,36 @@
 data "aws_caller_identity" "current" {
 }
+
 resource "aws_s3_bucket" "blobs" {
   bucket        = "${var.name}-blobs-${data.aws_caller_identity.current.account_id}"
   force_destroy = var.force_destroy
+}
+
+resource "aws_s3_bucket_versioning" "blobs" {
+  bucket = aws_s3_bucket.blobs.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "blobs" {
+  bucket     = aws_s3_bucket.blobs.id
+  depends_on = [aws_s3_bucket_versioning.blobs]
+
+  rule {
+    id     = "expired-old-versions"
+    status = "Enabled"
+
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 30
+    }
+
+  }
+
 }
 
 data "aws_iam_policy_document" "s3_blobs" {
@@ -23,6 +51,7 @@ data "aws_iam_policy_document" "s3_blobs" {
     resources = ["${aws_s3_bucket.blobs.arn}/*"]
   }
 }
+
 resource "aws_iam_user" "s3" {
   name = "${var.name}-s3-user"
 }
