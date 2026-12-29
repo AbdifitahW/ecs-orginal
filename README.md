@@ -60,4 +60,18 @@ Two security groups created
 
 Allows us to define the securing inbound and outbound rules that are needed for communication to occur between our backend services. I open prt 5432 for Postgres inbound requests on the RDS security group. 
 
+## DNS Records
+
+DNS for `weeserveyouth.com` is hosted on Cloudflare. These records were added by hand so SES (`us-east-1`) can send email for the domain. They are not managed in Terraform yet.
+
+| Type | Name | Value | Purpose |
+|---|---|---|---|
+| MX | `fider` | `feedback-smtp.us-east-1.amazonses.com` (priority 10) | MAIL FROM: sends bounces back to SES |
+| TXT | `fider` | `v=spf1 include:amazonses.com ~all` | SPF for the MAIL FROM domain |
+| CNAME | `a44gcwtvgq2fqx7jwzn7tm3om3puwp4k._domainkey` | `a44gcwtvgq2fqx7jwzn7tm3om3puwp4k.dkim.amazonses.com` | DKIM |
+| CNAME | `zewbkldhxzbrim5miuq6kjj2c6btk3qe._domainkey` | `zewbkldhxzbrim5miuq6kjj2c6btk3qe.dkim.amazonses.com` | DKIM |
+| CNAME | `6ynjjgjvfpz3ovals25flwfgehx2acdg._domainkey` | `6ynjjgjvfpz3ovals25flwfgehx2acdg.dkim.amazonses.com` | DKIM |
+
+The app will be served from `feedback.weeserveyouth.com` (record not created yet). It can't use `fider.weeserveyouth.com`, because that name already has the MX and TXT records above and a CNAME can't share a name with other records.
+
 
