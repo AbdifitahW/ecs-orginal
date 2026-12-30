@@ -29,7 +29,7 @@ Decisions I made or thought through along the way. Rough notes, to be rewritten 
 **Why 30 days and not forever?** I see no reason to keep a deleted image longer than that in a feedback app. 30 days is enough time to notice a mistake, and storage doesn't grow forever.
 
 **Cleaning up the markers:** once the old versions expire, the marker is left hiding nothing (an "expired object delete marker"). It costs almost nothing, but a lifecycle rule can remove it.
-- [ ] TODO: add this to the lifecycle rule
+- [x] TODO: add this to the lifecycle rule
 - Gotcha: `days` in the same `expiration` block does something very different. It expires *live* files.
 
 **What it doesn't protect me from**

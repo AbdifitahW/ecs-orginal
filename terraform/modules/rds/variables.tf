@@ -54,3 +54,10 @@ variable "rds_sg_id" {
   description = "RDS Security group ID"
   type        = string
 }
+
+variable "db_password_version" {
+  type        = number
+  description = "DB Write Only password version"
+  default     = 1
+
+}
