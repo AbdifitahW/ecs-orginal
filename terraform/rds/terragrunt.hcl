@@ -20,7 +20,8 @@ dependency "sg" {
   mock_outputs_allowed_terraform_commands = ["validate", "plan"]
 }
 inputs = {
-  name               = "fider"
-  private_subnet_ids = dependency.vpc.outputs.private_subnet_ids
-  rds_sg_id          = dependency.sg.outputs.rds_sg_id
+  name                = "fider"
+  db_password_version = 1
+  private_subnet_ids  = dependency.vpc.outputs.private_subnet_ids
+  rds_sg_id           = dependency.sg.outputs.rds_sg_id
 }
